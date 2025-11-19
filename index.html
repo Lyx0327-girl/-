@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>梁亚轩 - 数据科学与大数据专业学生</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 配置Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#FF7D00',
+                        dark: '#1E293B',
+                        light: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .transition-custom {
+                transition: all 0.3s ease;
+            }
+            .scroll-smooth {
+                scroll-behavior: smooth;
+            }
+        }
+    </style>
+    <style>
+        /* 全局样式 */
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* 动画效果 */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+        .hover-scale:hover {
+            transform: scale(1.03);
+        }
+        /* 导航栏滚动效果 */
+        .nav-scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-light text-dark antialiased">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-transparent">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <a href="index.html" class="text-2xl font-bold text-primary flex items-center">
+                    <i class="fa fa-database mr-2"></i>
+                    <span>梁亚轩</span>
+                </a>
+                <!-- 桌面导航 -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="font-medium text-dark hover:text-primary transition-custom">首页</a>
+                    <a href="about.html" class="font-medium text-primary border-b-2 border-primary pb-1">关于我</a>
+                    <a href="#projects" class="font-medium text-dark hover:text-primary transition-custom">项目经验</a>
+                    <a href="#skills" class="font-medium text-dark hover:text-primary transition-custom">技能特长</a>
+                    <a href="#contact" class="font-medium text-dark hover:text-primary transition-custom">联系我</a>
+                </nav>
+                <!-- 移动端菜单按钮 -->
+                <button id="menuBtn" class="md:hidden text-dark text-xl">
+                    <i class="fa fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white shadow-lg absolute w-full">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-3">
+                <a href="index.html" class="py-2 font-medium text-dark hover:text-primary transition-custom">首页</a>
+                <a href="about.html" class="py-2 font-medium text-primary">关于我</a>
+                <a href="#projects" class="py-2 font-medium text-dark hover:text-primary transition-custom">项目经验</a>
+                <a href="#skills" class="py-2 font-medium text-dark hover:text-primary transition-custom">技能特长</a>
+                <a href="#contact" class="py-2 font-medium text-dark hover:text-primary transition-custom">联系我</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 首页 Hero 区域 -->
+    <section id="home" class="pt-32 pb-20 md:pt-40 md:pb-28 bg-gradient-to-b from-white to-blue-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 fade-in">
+                    <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-bold leading-tight text-dark mb-4">
+                        数据驱动 <span class="text-primary">未来</span>
+                    </h1>
+                    <p class="text-[clamp(1rem,2vw,1.25rem)] text-gray-600 mb-8 max-w-lg">
+                        我是梁亚轩，三亚学院数据科学与大数据专业学生，
+                        致力于成为上海的一名优秀数据工程师，用数据挖掘价值，用技术创造可能。
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="about.html" class="bg-primary hover:bg-primary/90 text-white font-medium px-6 py-3 rounded-lg transition-custom flex items-center">
+                            <i class="fa fa-user mr-2"></i> 了解我的故事
+                        </a>
+                        <a href="#contact" class="bg-white hover:bg-gray-50 text-primary border border-primary font-medium px-6 py-3 rounded-lg transition-custom flex items-center">
+                            <i class="fa fa-envelope mr-2"></i> 联系我
+                        </a>
+                    </div>
+                    <div class="mt-10 flex space-x-6">
+                        <a href="https://github.com" target="_blank" class="text-gray-500 hover:text-primary text-xl transition-custom">
+                            <i class="fa fa-github"></i>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" class="text-gray-500 hover:text-primary text-xl transition-custom">
+                            <i class="fa fa-linkedin"></i>
+                        </a>
+                        <a href="https://weixin.com" target="_blank" class="text-gray-500 hover:text-primary text-xl transition-custom">
+                            <i class="fa fa-weixin"></i>
+                        </a>
+                        <a href="https://blog.csdn.net" target="_blank" class="text-gray-500 hover:text-primary text-xl transition-custom">
+                            <i class="fa fa-code"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 mt-12 md:mt-0 fade-in" style="animation-delay: 0.3s">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-full blur-xl"></div>
+                        <img src="C:\Users\梁\Desktop\微信图片_20251119162029_87_254.jpg" alt="梁亚轩个人照片" class="relative w-64 h-64 md:w-80 md:h-80 rounded-full object-cover shadow-xl border-4 border-white hover-scale">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我页面 (about.html) -->
+    <section id="about-page" class="pt-32 pb-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-dark mb-4">关于我</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-12 items-center mb-20">
+                <div class="md:w-1/3 fade-in">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-xl blur-xl"></div>
+                        <img src="https://picsum.photos/id/1012/600/800" alt="梁亚轩生活照" class="relative w-full h-auto rounded-xl shadow-xl hover-scale">
+                    </div>
+                </div>
+                <div class="md:w-2/3 fade-in" style="animation-delay: 0.2s">
+                    <h3 class="text-2xl font-bold text-dark mb-6">个人档案</h3>
+                    <div class="space-y-4 text-gray-700">
+                        <p class="text-lg">
+                            你好！我是梁亚轩，一名就读于<span class="text-primary font-semibold">三亚学院</span>
+                            <span class="text-primary font-semibold">数据科学与大数据技术专业</span>的大三学生。
+                            目前GPA 3.7/4.0，专业排名前10%，正在积极准备考研，目标是上海的顶尖高校。
+                        </p>
+                        <p>
+                            我对数据有着浓厚的兴趣，喜欢从复杂的数据中发现规律、挖掘价值。
+                            在校期间系统学习了数据结构、机器学习、大数据处理技术等专业课程，
+                            并通过实践项目提升了自己的技术应用能力。
+                        </p>
+                        <p>
+                            未来，我希望能在<span class="text-primary font-semibold">上海</span>成为一名优秀的
+                            <span class="text-primary font-semibold">数据工程师</span>，专注于大数据处理、数据仓库建设和数据可视化领域，
+                            用技术为企业决策提供支持，创造商业价值。
+                        </p>
+                        <p>
+                            除了专业学习，我热爱<span class="text-secondary font-semibold">唱歌</span>和<span class="text-secondary font-semibold">旅游</span>。
+                            唱歌培养了我的表达能力和自信心，旅游则让我开阔了眼界，体验不同的文化，
+                            这些经历都让我在团队协作和问题解决中更具优势。
+                        </p>
+                    </div>
+                    <div class="mt-8 flex flex-wrap gap-4">
+                        <a href="resume.pdf" target="_blank" class="bg-primary hover:bg-primary/90 text-white font-medium px-6 py-3 rounded-lg transition-custom flex items-center">
+                            <i class="fa fa-download mr-2"></i> 下载简历
+                        </a>
+                        <a href="#contact" class="bg-white hover:bg-gray-50 text-primary border border-primary font-medium px-6 py-3 rounded-lg transition-custom flex items-center">
+                            <i class="fa fa-paper-plane mr-2"></i> 与我联系
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 个人信息卡片 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20 fade-in" style="animation-delay: 0.4s">
+                <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-custom">
+                    <div class="text-primary text-3xl mb-4">
+                        <i class="fa fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-2">教育背景</h3>
+                    <p class="text-gray-600">三亚学院<br>数据科学与大数据技术专业<br>2022-2026（预计）</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-custom">
+                    <div class="text-primary text-3xl mb-4">
+                        <i class="fa fa-map-marker"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-2">目标城市</h3>
+                    <p class="text-gray-600">上海<br>中国金融科技中心<br>大数据产业聚集地</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-custom">
+                    <div class="text-primary text-3xl mb-4">
+                        <i class="fa fa-briefcase"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-2">职业目标</h3>
+                    <p class="text-gray-600">数据工程师<br>大数据处理专家<br>数据架构师</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-custom">
+                    <div class="text-primary text-3xl mb-4">
+                        <i class="fa fa-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-2">兴趣爱好</h3>
+                    <p class="text-gray-600">唱歌（校园歌手大赛三等奖）<br>旅游（足迹遍布15+城市）<br>数据分析、编程、阅读</p>
+                </div>
+            </div>
+
+            <!-- 学习经历 -->
+            <div class="mb-20 fade-in" style="animation-delay: 0.6s">
+                <h3 class="text-2xl font-bold text-dark mb-8 text-center">学习经历</h3>
+                <div class="relative">
+                    <!-- 时间线 -->
+                    <div class="absolute left-0 md:left-1/2 h-full w-0.5 bg-gray-200 transform md:-translate-x-1/2"></div>
+                    
+                    <!-- 时间点1 -->
+                    <div class="relative mb-12 flex flex-col md:flex-row items-start">
+                        <div class="md:w-1/2 md:pr-12 md:text-right order-2 md:order-1">
+                            <h4 class="text-xl font-bold text-dark mb-2">三亚学院 本科在读</h4>
+                            <p class="text-gray-600 mb-2">数据科学与大数据技术专业</p>
+                            <p class="text-gray-500">2022.09 - 2026.06（预计）</p>
+                            <ul class="mt-4 text-gray-600 md:ml-auto md:mr-0 ml-0">
+                                <li class="flex items-center md:justify-end mb-2">
+                                    <i class="fa fa-check-circle text-primary mr-2 md:mr-0 md:ml-2"></i>
+                                    <span>专业核心课程：数据结构、数据库原理、机器学习、大数据处理技术</span>
+                                </li>
+                                <li class="flex items-center md:justify-end mb-2">
+                                    <i class="fa fa-check-circle text-primary mr-2 md:mr-0 md:ml-2"></i>
+                                    <span>GPA 3.7/4.0，专业排名前10%</span>
+                                </li>
+                                <li class="flex items-center md:justify-end">
+                                    <i class="fa fa-check-circle text-primary mr-2 md:mr-0 md:ml-2"></i>
+                                    <span>获得校级二等奖学金2次，优秀学生干部</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="md:absolute md:left-1/2 transform md:-translate-x-1/2 order-1 md:order-2 mb-4 md:mb-0">
+                            <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white">
+                                <i class="fa fa-graduation-cap"></i>
+                            </div>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 hidden md:block order-3">
+                            <div class="h-full w-full bg-primary/5 rounded-lg flex items-center justify-center">
+                                <span class="text-primary font-medium">在校期间</span>
+                            </div>
